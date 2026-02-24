@@ -1,0 +1,20 @@
+<mvc:View controllerName="pdfextractor.controller.View1"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
+    xmlns:u="sap.ui.unified">
+    <Page title="AI Document Extractor">
+        <VBox class="sapUiMediumMargin">
+            <Label text="Upload a PDF document to extract insights and entities:" class="sapUiTinyMarginBottom" />
+            
+            <HBox alignItems="Center">
+                <u:FileUploader id="pdfUploader" fileType="pdf" placeholder="Choose a PDF file..." width="400px" class="sapUiTinyMarginEnd"/>
+                <Button text="Extract Information" press="onExtractPress" type="Emphasized" />
+            </HBox>
+
+            <BusyIndicator id="busyIndicator" visible="false" class="sapUiMediumMarginTop" size="1.5rem"/>
+            
+            <Label text="Extraction Results:" class="sapUiMediumMarginTop sapUiTinyMarginBottom" design="Bold"/>
+            <TextArea id="resultArea" width="100%" rows="15" editable="false" />
+        </VBox>
+    </Page>
+</mvc:View>

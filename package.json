@@ -1,0 +1,51 @@
+{
+  "name": "pdf-ai-extractor",
+  "version": "1.0.0",
+  "description": "A simple CAP project.",
+  "dependencies": {
+    "@sap-cloud-sdk/http-client": "^4.4.0",
+    "@sap-cloud-sdk/resilience": "^4.4.0",
+    "@sap/cds": "^9.7.1",
+    "express": "^4.22.1",
+    "pdf-parse": "^2.4.5",
+    "pdf-to-img": "^5.0.0",
+    "@sap/xssec": "^4"
+  },
+  "devDependencies": {
+    "@cap-js/sqlite": "^2",
+    "@sap/cds-dk": "^9",
+    "cds-plugin-ui5": "^0.13.0",
+    "rimraf": "^5.0.5",
+    "mbt": "^1.2.29"
+  },
+  "scripts": {
+    "start": "cds-serve",
+    "watch-pdfextractor": "cds watch --open pdfextractor/index.html?sap-ui-xx-viewCache=false --livereload false",
+    "undeploy": "cf undeploy Launchpad --delete-services --delete-service-keys --delete-service-brokers",
+    "build": "rimraf resources mta_archives && mbt build --mtar archive",
+    "deploy": "cf deploy mta_archives/archive.mtar --retries 1"
+  },
+  "cds": {
+    "server": {
+      "body_parser": {
+        "limit": "50mb"
+      }
+    },
+    "requires": {
+      "GENERATIVE_AI_HUB": {
+        "kind": "rest",
+        "credentials": {
+          "destination": "GENERATIVE_AI_HUB",
+          "path": "/inference/deployments/d8625cb6882941b6"
+        }
+      },
+      "[production]": {
+        "auth": "xsuaa"
+      }
+    }
+  },
+  "private": true,
+  "workspaces": [
+    "app/*"
+  ]
+}
